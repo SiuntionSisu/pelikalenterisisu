@@ -48,11 +48,14 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(build.arrival_and_game("Paikalla klo 13.15\neka peli 13:45\nvika peli 15:15", "10:45"),
                          ("13:15", "13:45"))
         self.assertEqual(build.arrival_and_game("Turnaus 8:00-18:00", "08:00"), ("08:00", ""))
+        self.assertEqual(build.arrival_and_game("Harjoitusottelu.\nPaikalla klo 14.15.\nPeli alkaa klo 15", "14:15"),
+                         ("14:15", "15:00"))
         self.assertEqual(build.arrival_and_game("2x25 min 20.12.2026", "10:00"), ("10:00", ""))
 
-    def test_futsal_is_own_group(self):
-        self.assertEqual(build.detect_group("2016-2017 EP kutsutut", "P11 Futsal piirisarja", "", GROUPS), "Futsal")
-        self.assertEqual(build.detect_group("2016-2017", "Futsal P11 piirisarja", "", GROUPS), "Futsal")
+    def test_futsal_belongs_to_2016_valkoinen(self):
+        self.assertEqual(build.detect_group("2016-2017 EP kutsutut", "P11 Futsal piirisarja", "", GROUPS), "2016 valkoinen")
+        self.assertEqual(build.detect_group("2016-2017", "Futsal P11 piirisarja", "", GROUPS), "2016 valkoinen")
+        self.assertEqual(build.detect_group("2016-2017", "2016 Sininen harkkapeli vs FCK", "", GROUPS), "2016 sininen")
 
     def test_place(self):
         self.assertEqual(self.recs[0]["p"], "Esimerkkiareena")

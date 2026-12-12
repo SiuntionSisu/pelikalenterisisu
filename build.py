@@ -116,14 +116,14 @@ def safe_url(value):
 
 # ------------------------------------------------------- paikalla ja peliaika
 
-# Kellonaika "9:45", "09:45" tai "klo 9.45" (pisteellinen vain klo-sanan jälkeen,
+# Kellonaika "9:45", "09:45", "klo 9.45" tai "klo 15" (pisteellinen vain klo-sanan jälkeen,
 # jottei päivämäärä 20.12. tulkitu kellonajaksi).
-TIME = re.compile(r"(?<![\d:./])(?:([01]?\d|2[0-3]):([0-5]\d)|klo\s*([01]?\d|2[0-3])\.([0-5]\d))(?![\d])", re.I)
+TIME = re.compile(r"(?<![\d:./])(?:([01]?\d|2[0-3]):([0-5]\d)|klo\s*([01]?\d|2[0-3])(?:\.([0-5]\d))?)(?![\d])", re.I)
 
 
 def times_in(line):
     line = URL.sub("", line)
-    return [f"{int(m.group(1) or m.group(3)):02d}:{m.group(2) or m.group(4)}" for m in TIME.finditer(line)]
+    return [f"{int(m.group(1) or m.group(3)):02d}:{m.group(2) or m.group(4) or '00'}" for m in TIME.finditer(line)]
 
 
 def arrival_and_game(desc, start):
@@ -206,7 +206,7 @@ def detect_group(prefix, name, desc, groups):
                 return g["nimi"]
         return explicit
 
-    # Ryhmät, joilla "aina": true (esim. Futsal), voittavat myClub-ryhmän.
+    # Ryhmät, joilla "aina": true, voittavat myClub-ryhmän.
     for g in groups:
         if g.get("aina") and any(contains(name, k) for k in g.get("tunnisteet", [])):
             return g["nimi"]

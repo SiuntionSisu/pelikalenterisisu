@@ -12,7 +12,7 @@ Kaikkien Sisun ryhmien pelit yhdellä tiiviillä sivulla. Korvaa valmentajien
 - Suodattimet tallentuvat sivun osoitteeseen, joten oman näkymän voi
   lisätä kirjanmerkiksi tai jakaa linkkinä.
 - Kellonajoista näkyy ensimmäisen pelin alku (lihavoituna) ja paikallaoloaika.
-- Futsal on oma ryhmänsä.
+- Futsal-pelit näkyvät ryhmällä 2016 valkoinen.
 - Sivu päivittyy automaattisesti kolmesti päivässä (klo 6, 12 ja 18).
   Tapahtumat muokataan aina myClubissa, ei tällä sivulla.
 

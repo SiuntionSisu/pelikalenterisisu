@@ -3,7 +3,7 @@
     "Ryhmät, joilla pelikalenteri näyttää tapahtumat, ja niiden värit.",
     "myClubin otsikko on muotoa '<myClub-ryhmä>: <tapahtuman nimi>', esim. '2014-2015: 2014 valkoinen Playmaker talviliiga'.",
     "myclub = myClub-ryhmät, joihin ryhmä kuuluu. tunnisteet = sanat, joista ryhmä tunnistetaan tapahtuman nimen alusta (ennen seuraavaa kaksoispistettä).",
-    "Ryhmä, jolla on \"aina\": true (Futsal), valitaan aina, kun sen tunniste on tapahtuman nimessä, myClub-ryhmästä riippumatta. Ryhmä, jolla ei ole tunnisteita, on myClub-ryhmän oletus. Ryhmä, jota ei ole listassa, näytetään myClub-ryhmän nimellä ja saa värin automaattisesti.",
+    "Ryhmä, jolla on \"aina\": true, valitaan aina, kun sen tunniste on tapahtuman nimessä, myClub-ryhmästä riippumatta. Ryhmä, jolla ei ole tunnisteita, on myClub-ryhmän oletus. Ryhmä, jota ei ole listassa, näytetään myClub-ryhmän nimellä ja saa värin automaattisesti.",
     "Värit vastaavat vanhaa Pelikalenteri Sisu -Sheetsiä. Sivulla ne näkyvät läpikuultavina rivin taustana."
   ],
   "ryhmat": [
@@ -116,7 +116,8 @@
       ],
       "tunnisteet": [
         "2016 valkoinen",
-        "2016 valk"
+        "2016 valk",
+        "Futsal"
       ]
     },
     {
@@ -165,15 +166,6 @@
         "Jalkapallokoulu"
       ],
       "tunnisteet": []
-    },
-    {
-      "nimi": "Futsal",
-      "vari": "#6D9EEB",
-      "aina": true,
-      "myclub": [],
-      "tunnisteet": [
-        "Futsal"
-      ]
     },
     {
       "nimi": "Tytöt",
