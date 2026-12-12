@@ -3,32 +3,185 @@
     "Ryhmät, joilla pelikalenteri näyttää tapahtumat, ja niiden värit.",
     "myClubin otsikko on muotoa '<myClub-ryhmä>: <tapahtuman nimi>', esim. '2014-2015: 2014 valkoinen Playmaker talviliiga'.",
     "myclub = myClub-ryhmät, joihin ryhmä kuuluu. tunnisteet = sanat, joista ryhmä tunnistetaan tapahtuman nimen alusta (ennen seuraavaa kaksoispistettä).",
-    "Ryhmä, jolla on \"aina\": true (Futsal), valitaan aina, kun sen tunniste on tapahtuman nimessä, myClub-ryhmästä riippumatta. Ryhmä, jolla ei ole tunnisteita, on myClub-ryhmän oletus. Ryhmä, jota ei ole listassa, näytetään myClub-ryhmän nimellä ja saa värin automaattisesti."
+    "Ryhmä, jolla on \"aina\": true (Futsal), valitaan aina, kun sen tunniste on tapahtuman nimessä, myClub-ryhmästä riippumatta. Ryhmä, jolla ei ole tunnisteita, on myClub-ryhmän oletus. Ryhmä, jota ei ole listassa, näytetään myClub-ryhmän nimellä ja saa värin automaattisesti.",
+    "Värit vastaavat vanhaa Pelikalenteri Sisu -Sheetsiä. Sivulla ne näkyvät läpikuultavina rivin taustana."
   ],
   "ryhmat": [
-    {"nimi": "2008–2011", "vari": "#546E7A", "myclub": ["P2008-2011", "2008-2011"], "tunnisteet": []},
-    {"nimi": "2012–2013", "vari": "#6D4C41", "myclub": ["P2012-2013", "2012-2013"], "tunnisteet": []},
-
-    {"nimi": "2014 valkoinen", "vari": "#385080", "myclub": ["2014-2015"], "tunnisteet": ["2014 valkoinen", "2014 valk", "P2014 valkoinen"]},
-    {"nimi": "2014 sininen", "vari": "#00897B", "myclub": ["2014-2015"], "tunnisteet": ["2014 sininen", "P2014 sininen"]},
-    {"nimi": "2015 sininen", "vari": "#F2A900", "myclub": ["2014-2015"], "tunnisteet": ["2015 sininen"]},
-    {"nimi": "2015 valkoinen", "vari": "#E4572E", "myclub": ["2014-2015"], "tunnisteet": ["2015 valkoinen", "2015"]},
-    {"nimi": "2014–2015", "vari": "#78909C", "myclub": ["2014-2015"], "tunnisteet": []},
-
-    {"nimi": "T2014 YJ", "vari": "#8E44AD", "myclub": ["T2013-2015", "T2014 BK-46/Siuntion Sisu YJ"], "tunnisteet": ["BK-46", "YJ"]},
-    {"nimi": "T2014", "vari": "#58B0E8", "myclub": ["T2013-2015"], "tunnisteet": []},
-
-    {"nimi": "2016 sininen", "vari": "#D81B60", "myclub": ["2016-2017"], "tunnisteet": ["2016 sininen"]},
-    {"nimi": "2016 valkoinen", "vari": "#2E9E5B", "myclub": ["2016-2017", "2016-2017 EP kutsutut"], "tunnisteet": ["2016 valkoinen", "2016 valk"]},
-    {"nimi": "2016–2017 valkosininen", "vari": "#5C6BC0", "myclub": ["2016-2017"], "tunnisteet": ["valkosininen"]},
-    {"nimi": "2016–2017", "vari": "#9E9D24", "myclub": ["2016-2017"], "tunnisteet": []},
-
-    {"nimi": "2018–2019", "vari": "#FF7043", "myclub": ["Jalkapallokoulu"], "tunnisteet": ["2018-2019", "2018-2020"]},
-    {"nimi": "2019–2021", "vari": "#7CB342", "myclub": ["Jalkapallokoulu"], "tunnisteet": ["2019-2021"]},
-    {"nimi": "Pallokoulu", "vari": "#C0CA33", "myclub": ["Jalkapallokoulu"], "tunnisteet": []},
-
-    {"nimi": "Futsal", "vari": "#00ACC1", "aina": true, "myclub": [], "tunnisteet": ["Futsal"]},
-
-    {"nimi": "Tytöt", "vari": "#C2185B", "myclub": ["Tytöt"], "tunnisteet": []}
+    {
+      "nimi": "2008–2011",
+      "vari": "#CCCCCC",
+      "myclub": [
+        "P2008-2011",
+        "2008-2011"
+      ],
+      "tunnisteet": []
+    },
+    {
+      "nimi": "2012–2013",
+      "vari": "#FFFF00",
+      "myclub": [
+        "P2012-2013",
+        "2012-2013"
+      ],
+      "tunnisteet": []
+    },
+    {
+      "nimi": "2014 valkoinen",
+      "vari": "#B6D7A8",
+      "myclub": [
+        "2014-2015"
+      ],
+      "tunnisteet": [
+        "2014 valkoinen",
+        "2014 valk",
+        "P2014 valkoinen"
+      ]
+    },
+    {
+      "nimi": "2014 sininen",
+      "vari": "#93C47D",
+      "myclub": [
+        "2014-2015"
+      ],
+      "tunnisteet": [
+        "2014 sininen",
+        "P2014 sininen"
+      ]
+    },
+    {
+      "nimi": "2015 sininen",
+      "vari": "#F6B26B",
+      "myclub": [
+        "2014-2015"
+      ],
+      "tunnisteet": [
+        "2015 sininen"
+      ]
+    },
+    {
+      "nimi": "2015 valkoinen",
+      "vari": "#FF9900",
+      "myclub": [
+        "2014-2015"
+      ],
+      "tunnisteet": [
+        "2015 valkoinen",
+        "2015"
+      ]
+    },
+    {
+      "nimi": "2014–2015",
+      "vari": "#D9EAD3",
+      "myclub": [
+        "2014-2015"
+      ],
+      "tunnisteet": []
+    },
+    {
+      "nimi": "T2014 YJ",
+      "vari": "#FF00FF",
+      "myclub": [
+        "T2013-2015",
+        "T2014 BK-46/Siuntion Sisu YJ"
+      ],
+      "tunnisteet": [
+        "BK-46",
+        "YJ"
+      ]
+    },
+    {
+      "nimi": "T2014",
+      "vari": "#EA9999",
+      "myclub": [
+        "T2013-2015"
+      ],
+      "tunnisteet": []
+    },
+    {
+      "nimi": "2016 sininen",
+      "vari": "#00D5FF",
+      "myclub": [
+        "2016-2017"
+      ],
+      "tunnisteet": [
+        "2016 sininen"
+      ]
+    },
+    {
+      "nimi": "2016 valkoinen",
+      "vari": "#00FFFF",
+      "myclub": [
+        "2016-2017",
+        "2016-2017 EP kutsutut"
+      ],
+      "tunnisteet": [
+        "2016 valkoinen",
+        "2016 valk"
+      ]
+    },
+    {
+      "nimi": "2016–2017 valkosininen",
+      "vari": "#9FE7F5",
+      "myclub": [
+        "2016-2017"
+      ],
+      "tunnisteet": [
+        "valkosininen"
+      ]
+    },
+    {
+      "nimi": "2016–2017",
+      "vari": "#A2F5F5",
+      "myclub": [
+        "2016-2017"
+      ],
+      "tunnisteet": []
+    },
+    {
+      "nimi": "2018–2019",
+      "vari": "#B4A7D6",
+      "myclub": [
+        "Jalkapallokoulu"
+      ],
+      "tunnisteet": [
+        "2018-2019",
+        "2018-2020"
+      ]
+    },
+    {
+      "nimi": "2019–2021",
+      "vari": "#C9BEEA",
+      "myclub": [
+        "Jalkapallokoulu"
+      ],
+      "tunnisteet": [
+        "2019-2021"
+      ]
+    },
+    {
+      "nimi": "Pallokoulu",
+      "vari": "#9F8FD0",
+      "myclub": [
+        "Jalkapallokoulu"
+      ],
+      "tunnisteet": []
+    },
+    {
+      "nimi": "Futsal",
+      "vari": "#6D9EEB",
+      "aina": true,
+      "myclub": [],
+      "tunnisteet": [
+        "Futsal"
+      ]
+    },
+    {
+      "nimi": "Tytöt",
+      "vari": "#F4CCCC",
+      "myclub": [
+        "Tytöt"
+      ],
+      "tunnisteet": []
+    }
   ]
 }
