@@ -1,0 +1,5 @@
+# Rakennettu sivu ja oikeat syötteet eivät kuulu repoon.
+site/
+*.ics
+!tests/sample.ics
+__pycache__/

@@ -1,0 +1,46 @@
+name: Päivitä pelikalenteri
+
+on:
+  schedule:
+    # Klo 6, 12 ja 18 Suomen talviaikaa (kesällä tuntia myöhemmin).
+    - cron: "0 4,10,16 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testit
+        run: python -m unittest discover -s tests
+      - name: Rakenna sivu myClubin syötteestä
+        env:
+          MYCLUB_ICS_URL: ${{ secrets.MYCLUB_ICS_URL }}
+        run: python build.py --out site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

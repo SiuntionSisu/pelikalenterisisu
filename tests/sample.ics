@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:esimerkki
+X-WR-TIMEZONE:Europe/Helsinki
+X-WR-CALNAME:Esimerkkiseura - pelikalenteri
+BEGIN:VEVENT
+UID:ex-1
+DTSTART;TZID=Europe/Helsinki:20271219T094500
+DTEND;TZID=Europe/Helsinki:20271219T120000
+SUMMARY:T2013-2015: T13 Esimerkkiliiga: ⚽ Siuntion Sisu - BK-46 ⚽FC Esim
+ erkki - Siuntion Sisu
+LOCATION:Esimerkkiareena\, Esimerkkitie 1\, 03100 Nummela
+DESCRIPTION:Paikalla 9:45.\nEka peli alkaa 10:30\nYhteyshenkilö Matti Esim
+ erkki 040 123 4567\nTulokset: https://tulospalvelu.example.fi/ottelu/1\nk
+ ysy: testi@example.com
+URL;VALUE=URI:https://siuntionsisu.myclub.fi/flow/events/1
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-2
+DTSTART:20271219T163000Z
+DTEND:20271219T183000Z
+SUMMARY:2014-2015: 2014 Valkoinen  harkkapeli  vs FC Esimerkki
+LOCATION:Esimerkkihalli
+DESCRIPTION:Peliaika 2x25 min\nOsallistujat: Liisa\, Maija
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-3
+DTSTART;TZID=Europe/Helsinki:20271220T083000
+DTEND;TZID=Europe/Helsinki:20271221T113000
+SUMMARY:Jalkapallokoulu : 2018-2019 Esimerkki talviminarit turnaus
+LOCATION:Kenttä 3\, Esimerkkilä
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-4
+DTSTART;TZID=Europe/Helsinki:20271222T180000
+DTEND;TZID=Europe/Helsinki:20271222T191500
+SUMMARY:T2013-2015: T13(BK-46): Esimerkkiliiga: ⚽BK-46 - FC Esimerkki
+LOCATION:Palloiluhalli
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-5
+DTSTART;VALUE=DATE:20271223
+SUMMARY:P2008 - 2011: Esimerkkisarja ❄️ FC Esimerkki - Siuntion Sisu
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-6
+DTSTART;TZID=Europe/Helsinki:20271224T100000
+SUMMARY:Uusi ryhmä: Harjoitusottelu
+DESCRIPTION:Ryhmä: 2016 sininen
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-7
+DTSTART;TZID=Europe/Helsinki:20271225T100000
+SUMMARY:Aikuiset: Kuntofutis
+END:VEVENT
+BEGIN:VEVENT
+UID:ex-8
+DTSTART;TZID=Europe/Helsinki:20271226T100000
+SUMMARY:2014-2015: 2015 Esimerkki Talviliiga
+END:VEVENT
+END:VCALENDAR

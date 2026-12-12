@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sisun pelikalenteri</title>
+<style>
+:root {
+  --navy: #385080; --sky: #58B0E8;
+  --bg: #f4f6fa; --card: #fff; --text: #17202e; --muted: #5a6476; --line: #dfe4ec;
+  --focus: #1b6fb8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1520; --card: #182131; --text: #e9eef6; --muted: #a6b1c2; --line: #2a3548; --focus: #8cc8f2; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+header { background: var(--navy); color: #fff; padding: .7rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+header h1 { font-size: 1.15rem; margin: 0; }
+header p { margin: 0; font-size: .85rem; opacity: .9; }
+main { max-width: 1100px; margin: 0 auto; padding: .6rem; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.filters { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .6rem; display: grid; gap: .5rem; }
+.row { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; }
+.row label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: .1rem; }
+.row select, .row input[type=date] { min-height: 36px; padding: .2rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.chip { border: 2px solid var(--c); background: transparent; border-radius: 999px; padding: .15rem .6rem; min-height: 32px; cursor: pointer; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; }
+.chip::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+.chip[aria-pressed=true] { background: var(--c); color: var(--on); }
+.chip[aria-pressed=true]::before { background: var(--on); }
+.link { background: none; border: 0; color: var(--focus); text-decoration: underline; cursor: pointer; padding: .2rem; min-height: 32px; }
+.check { flex-direction: row !important; align-items: center; color: var(--text) !important; font-size: .9rem !important; gap: .35rem !important; }
+.check input { width: 18px; height: 18px; }
+
+.note { font-size: .85rem; color: var(--muted); margin: .5rem .2rem; }
+.day { margin-top: .6rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.day h2 { margin: 0; font-size: .95rem; padding: .4rem .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; border-bottom: 1px solid var(--line); }
+.day.weekend h2 { background: color-mix(in srgb, var(--sky) 14%, transparent); }
+.day.today h2::after { content: "tänään"; font-size: .72rem; background: var(--navy); color: #fff; border-radius: 4px; padding: 0 .35rem; }
+.dots { display: flex; flex-wrap: wrap; gap: .25rem; font-weight: normal; }
+.dot { background: var(--c); color: var(--on); border-radius: 4px; padding: 0 .35rem; font-size: .75rem; }
+.ev { display: grid; grid-template-columns: 6px 9.2rem 9.5rem 1fr; align-items: baseline; border-top: 1px solid var(--line); }
+.ev:first-of-type { border-top: 0; }
+.ev > * { padding: .2rem .5rem; }
+.bar { background: var(--c); align-self: stretch; padding: 0; }
+.time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time b { font-weight: 700; }
+.time small { color: var(--muted); font-size: .78rem; margin-left: .15rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.legend { font-size: .8rem; color: var(--muted); }
+.grp { font-weight: 600; }
+.what .t { font-size: .75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; color: var(--muted); white-space: nowrap; }
+.what .p { color: var(--muted); }
+.ev.x .what .n, .ev.x .time { text-decoration: line-through; }
+details { display: inline; font-size: .82rem; color: var(--muted); }
+details summary { display: inline; cursor: pointer; color: var(--focus); margin-left: .3rem; list-style: none; padding: .1rem .2rem; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { font-weight: 600; }
+details p { margin: .15rem 0 .2rem; white-space: pre-line; }
+details a { color: var(--focus); }
+@media (max-width: 640px) {
+  .ev { grid-template-columns: 6px auto 1fr; }
+  .ev .time { padding-right: 0; }
+  .ev .what { grid-column: 2 / 4; padding-top: 0; }
+}
+.empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
+footer { font-size: .8rem; color: var(--muted); text-align: center; padding: 1.5rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sisun pelikalenteri</h1>
+  <p>Kaikkien ryhmien pelit myClubista · päivitetty {{UPDATED}}</p>
+</header>
+<main>
+  <section class="filters" aria-label="Suodattimet">
+    <div>
+      <div class="row" style="justify-content:space-between">
+        <span style="font-size:.78rem;color:var(--muted)" id="glabel">Ryhmät (valitse yksi tai useampi)</span>
+        <button type="button" class="link" id="clear">Tyhjennä suodattimet</button>
+      </div>
+      <div class="chips" id="groups" role="group" aria-labelledby="glabel"></div>
+    </div>
+    <div class="row">
+      <label>Tapahtumatyyppi <select id="type"><option value="">Kaikki</option></select></label>
+      <label>Paikka <select id="place"><option value="">Kaikki</option></select></label>
+      <label>Alkaen <input type="date" id="from"></label>
+      <label>Päättyen <input type="date" id="to"></label>
+      <label class="check"><input type="checkbox" id="weekends"> Vain viikonloput</label>
+      <label class="check"><input type="checkbox" id="past"> Näytä menneet</label>
+    </div>
+  </section>
+  <p class="note"><span id="count" aria-live="polite"></span> Kellonaika lihavoituna = ensimmäinen peli alkaa, pienellä = paikalla.</p>
+  <div id="list"></div>
+</main>
+<footer>
+  Lähde: Siuntion Sisun myClub. Muutokset tehdään myClubissa, sivu päivittyy automaattisesti kolmesti päivässä.<br>
+  Valmennus nimeää osallistujat jokaiseen tapahtumaan.
+</footer>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const DAYS = ["su", "ma", "ti", "ke", "to", "pe", "la"];
+const DAYS_LONG = ["sunnuntai", "maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai"];
+
+function onColor(hex) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => {
+    v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  const L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  return (L + .05) / .05 > 1.05 / (L + .05) ? "#000" : "#fff";
+}
+function colorVars(g) { const c = DATA.colors[g] || "#888"; return `--c:${c};--on:${onColor(c)}`; }
+function fiDate(iso) { const [y, m, d] = iso.split("-").map(Number); return `${d}.${m}.${y}`; }
+function weekday(iso) { return new Date(iso + "T12:00:00").getDay(); }
+function hm(t) { return t.replace(/^0(\d)/, "$1"); }
+// Peliaika isolla, paikallaoloaika pienellä. Ilman peliaikaa näytetään tapahtuman alku ja loppu.
+function timeCell(e) {
+  if (!e.s) return "koko päivä";
+  if (e.k) return `<span class="sr">Peli alkaa </span><b>${hm(e.k)}</b> <small>paikalla ${hm(e.s)}</small>`;
+  return `${hm(e.s)}${e.e ? "–" + hm(e.e) : ""}`;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+
+const groups = Object.keys(DATA.colors).filter(g => DATA.events.some(e => e.g === g))
+  .sort((a, b) => a.localeCompare(b, "fi", {numeric: true}));
+const types = [...new Set(DATA.events.map(e => e.t))].sort((a, b) => a.localeCompare(b, "fi"));
+const places = [...new Set(DATA.events.map(e => e.p).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fi"));
+const state = {groups: new Set(), type: "", place: "", from: "", to: "", weekends: false, past: false};
+
+// Suodattimet tallentuvat osoitteeseen, joten näkymän voi lisätä kirjanmerkiksi.
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  state.groups = new Set((p.get("r") || "").split("|").filter(g => groups.includes(g)));
+  state.type = p.get("t") || ""; state.place = p.get("p") || "";
+  state.from = p.get("a") || ""; state.to = p.get("l") || "";
+  state.weekends = p.has("vl"); state.past = p.has("m");
+}
+function writeHash() {
+  const p = new URLSearchParams();
+  if (state.groups.size) p.set("r", [...state.groups].join("|"));
+  if (state.type) p.set("t", state.type);
+  if (state.place) p.set("p", state.place);
+  if (state.from) p.set("a", state.from);
+  if (state.to) p.set("l", state.to);
+  if (state.weekends) p.set("vl", "");
+  if (state.past) p.set("m", "");
+  history.replaceState(null, "", p.toString() ? "#" + p : location.pathname);
+}
+
+function buildControls() {
+  $("groups").innerHTML = groups.map(g =>
+    `<button type="button" class="chip" style="${colorVars(g)}" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
+  $("type").insertAdjacentHTML("beforeend", types.map(t => `<option>${esc(t)}</option>`).join(""));
+  $("place").insertAdjacentHTML("beforeend", places.map(p => `<option>${esc(p)}</option>`).join(""));
+  $("groups").addEventListener("click", ev => {
+    const b = ev.target.closest(".chip"); if (!b) return;
+    const g = b.dataset.g; state.groups.has(g) ? state.groups.delete(g) : state.groups.add(g); update();
+  });
+  for (const [id, key] of [["type", "type"], ["place", "place"], ["from", "from"], ["to", "to"]])
+    $(id).addEventListener("change", e => { state[key] = e.target.value; update(); });
+  for (const id of ["weekends", "past"]) $(id).addEventListener("change", e => { state[id] = e.target.checked; update(); });
+  $("clear").addEventListener("click", () => { Object.assign(state, {groups: new Set(), type: "", place: "", from: "", to: "", weekends: false, past: false}); update(); });
+}
+function syncControls() {
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", state.groups.has(b.dataset.g)));
+  $("type").value = state.type; $("place").value = state.place;
+  $("from").value = state.from; $("to").value = state.to;
+  $("weekends").checked = state.weekends; $("past").checked = state.past;
+}
+
+function render() {
+  const list = DATA.events.filter(e =>
+    (state.past || state.from || e.d >= DATA.today) &&
+    (!state.groups.size || state.groups.has(e.g)) &&
+    (!state.type || e.t === state.type) &&
+    (!state.place || e.p === state.place) &&
+    (!state.from || e.d >= state.from) && (!state.to || e.d <= state.to) &&
+    (!state.weekends || [0, 6].includes(weekday(e.d))));
+  const byDay = new Map();
+  for (const e of list) (byDay.get(e.d) || byDay.set(e.d, []).get(e.d)).push(e);
+  $("count").textContent = list.length
+    ? `${list.length} tapahtumaa ${byDay.size} päivänä.`
+    : "";
+  if (!list.length) {
+    $("list").innerHTML = `<p class="empty">${DATA.events.length ? "Ei tapahtumia valituilla suodattimilla." : "myClubin pelikalenterissa ei ole vielä tapahtumia."}</p>`;
+    return;
+  }
+  $("list").innerHTML = [...byDay].map(([d, evs]) => {
+    const wd = weekday(d), dayGroups = [...new Set(evs.map(e => e.g))];
+    return `<section class="day${[0, 6].includes(wd) ? " weekend" : ""}${d === DATA.today ? " today" : ""}" aria-label="${DAYS_LONG[wd]} ${fiDate(d)}">
+      <h2>${DAYS[wd]} ${fiDate(d)} <span class="dots">${dayGroups.map(g => `<span class="dot" style="${colorVars(g)}">${esc(g)}</span>`).join("")}</span></h2>
+      ${evs.map(e => {
+        const info = [e.a && e.a !== e.p ? `Osoite: ${esc(e.a)}` : "", e.i ? esc(e.i) : "",
+          e.u ? `<a href="${esc(e.u)}" rel="noopener">Lisätiedot</a>` : ""].filter(Boolean);
+        return `<div class="ev${e.x ? " x" : ""}" style="${colorVars(e.g)}">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="time">${timeCell(e)}</span>
+          <span class="grp">${esc(e.g)}</span>
+          <span class="what"><span class="t">${esc(e.t)}</span>${e.x ? "<strong>PERUTTU</strong> " : ""}<span class="n">${esc(e.n)}</span>${e.p ? ` <span class="p">· ${esc(e.p)}</span>` : ""}
+          ${info.length ? `<details><summary>lisätiedot</summary><p>${info.join("<br>")}</p></details>` : ""}</span>
+        </div>`;
+      }).join("")}
+    </section>`;
+  }).join("");
+}
+function update() { writeHash(); syncControls(); render(); }
+
+buildControls(); readHash(); syncControls(); render();
+window.addEventListener("hashchange", () => { readHash(); syncControls(); render(); });
+</script>
+</body>
+</html>
