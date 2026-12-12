@@ -43,8 +43,8 @@ button, select, input { font: inherit; color: inherit; }
 #list:has(.empty) { background: none; border: 0; }
 .ev.newday { border-top: 3px solid var(--text); }
 .ev:first-child { border-top: 0; }
-.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.date.today { font-weight: 700; text-decoration: underline; }
+.date { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; }
+.date.today { text-decoration: underline; text-decoration-thickness: 2px; }
 /* Rivi: Ryhmä | Päivä | Aika | Tyyppi | Tapahtuma | Paikka. */
 /* Ryhmän väri läpikuultavana taustana ja täytenä vasemmassa reunassa. */
 .ev, .cols { display: grid; grid-template-columns: 9rem 7.8rem 9.2rem 8rem 1fr 11rem; align-items: baseline; }
@@ -53,7 +53,8 @@ button, select, input { font: inherit; color: inherit; }
 .ev > * { padding: .25rem .5rem; }
 .cols { font-size: .75rem; color: var(--muted); margin: .4rem 0 -.2rem; }
 .cols > * { padding: 0 .5rem; }
-.grp { font-weight: 700; }
+/* Ryhmä ja päivä korostettuina: ryhmäsolussa vahvempi väri. */
+.grp { font-weight: 800; font-size: 1.02rem; background: color-mix(in srgb, var(--c) 80%, var(--card)); color: var(--on); align-self: stretch; }
 .time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .time b { font-weight: 700; }
 .time small { opacity: .85; font-size: .78rem; margin-left: .15rem; }
