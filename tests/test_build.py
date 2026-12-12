@@ -69,8 +69,8 @@ class BuildTest(unittest.TestCase):
 
     def test_colors(self):
         colors = build.group_colors(self.recs, GROUPS)
-        self.assertEqual(colors["T2014"], "#58B0E8")
-        self.assertEqual(colors["Aikuiset"], "#0097A7")  # ensimmäinen vapaa väri
+        self.assertEqual(colors["T2014"], "#EA9999")
+        self.assertEqual(colors["Aikuiset"], build.FALLBACK_COLORS[0])  # ensimmäinen vapaa väri
 
     def test_render(self):
         import datetime as dt

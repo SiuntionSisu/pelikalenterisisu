@@ -29,8 +29,8 @@ button, select, input { font: inherit; color: inherit; }
 .row label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: .1rem; }
 .row select, .row input[type=date] { min-height: 36px; padding: .2rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
-.chip { border: 2px solid var(--c); background: transparent; border-radius: 999px; padding: .15rem .6rem; min-height: 32px; cursor: pointer; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; }
-.chip::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+.chip { border: 2px solid color-mix(in srgb, var(--c) 70%, #000); background: color-mix(in srgb, var(--c) 25%, transparent); border-radius: 999px; padding: .15rem .6rem; min-height: 32px; cursor: pointer; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; }
+.chip::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
 .chip[aria-pressed=true] { background: var(--c); color: var(--on); }
 .chip[aria-pressed=true]::before { background: var(--on); }
 .link { background: none; border: 0; color: var(--focus); text-decoration: underline; cursor: pointer; padding: .2rem; min-height: 32px; }
@@ -45,8 +45,10 @@ button, select, input { font: inherit; color: inherit; }
 .dots { display: flex; flex-wrap: wrap; gap: .25rem; font-weight: normal; }
 .dot { background: var(--c); color: var(--on); border-radius: 4px; padding: 0 .35rem; font-size: .75rem; }
 /* Rivi: Ryhmä | Aika | Tapahtuma | Paikka. Koko rivin tausta on ryhmän väri. */
-.ev, .cols { display: grid; grid-template-columns: 9.5rem 9.6rem 1fr 13rem; align-items: baseline; }
-.ev { background: var(--c); color: var(--on); border-top: 2px solid var(--card); }
+/* Ryhmän väri läpikuultavana taustana ja täytenä vasemmassa reunassa. */
+.ev, .cols { display: grid; grid-template-columns: 9.5rem 9.6rem 8.5rem 1fr 12rem; align-items: baseline; }
+.ev { background: color-mix(in srgb, var(--c) 40%, var(--card)); border-left: 6px solid var(--c); border-top: 1px solid var(--card); }
+.cols { padding-left: 7px; }
 .ev:first-of-type { border-top: 0; }
 .ev > * { padding: .25rem .5rem; }
 .cols { font-size: .75rem; color: var(--muted); margin: .4rem 0 -.2rem; }
@@ -56,7 +58,7 @@ button, select, input { font: inherit; color: inherit; }
 .time b { font-weight: 700; }
 .time small { opacity: .85; font-size: .78rem; margin-left: .15rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.what .t { font-size: .72rem; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; opacity: .9; white-space: nowrap; }
+.type { font-size: .85rem; }
 .place { opacity: .92; }
 .ev.x { opacity: .6; }
 .ev.x .what .n, .ev.x .time { text-decoration: line-through; }
@@ -66,10 +68,10 @@ details summary::-webkit-details-marker { display: none; }
 details[open] summary { font-weight: 700; }
 details p { margin: .15rem 0 .2rem; white-space: pre-line; }
 details a { color: inherit; font-weight: 600; }
-.ev :focus-visible { outline-color: currentColor; }
 @media (max-width: 720px) {
   .cols { display: none; }
-  .ev { grid-template-columns: auto 1fr; grid-template-areas: "grp time" "what what" "place place"; }
+  .ev { grid-template-columns: auto 1fr; grid-template-areas: "grp time" "what what" "type place"; }
+  .ev .type { grid-area: type; padding-top: 0; }
   .ev .grp { grid-area: grp; padding-bottom: 0; }
   .ev .time { grid-area: time; padding-bottom: 0; }
   .ev .what { grid-area: what; padding-top: 0; padding-bottom: 0; }
@@ -104,7 +106,7 @@ footer { font-size: .8rem; color: var(--muted); text-align: center; padding: 1.5
     </div>
   </section>
   <p class="note"><span id="count" aria-live="polite"></span> Kellonaika lihavoituna = ensimmäinen peli alkaa, pienellä = paikalla.</p>
-  <div class="cols" aria-hidden="true"><span>Ryhmä</span><span>Aika</span><span>Tapahtuma</span><span>Paikka</span></div>
+  <div class="cols" aria-hidden="true"><span>Ryhmä</span><span>Aika</span><span>Tyyppi</span><span>Tapahtuma</span><span>Paikka</span></div>
   <div id="list"></div>
 </main>
 <footer>
@@ -209,7 +211,8 @@ function render() {
         return `<div class="ev${e.x ? " x" : ""}" style="${colorVars(e.g)}">
           <span class="grp">${esc(e.g)}</span>
           <span class="time">${timeCell(e)}</span>
-          <span class="what"><span class="t">${esc(e.t)}</span>${e.x ? "<strong>PERUTTU</strong> " : ""}<span class="n">${esc(e.n)}</span>
+          <span class="type">${esc(e.t)}</span>
+          <span class="what">${e.x ? "<strong>PERUTTU</strong> " : ""}<span class="n">${esc(e.n)}</span>
           ${info.length ? `<details><summary>lisätiedot</summary><p>${info.join("<br>")}</p></details>` : ""}</span>
           <span class="place">${esc(e.p)}</span>
         </div>`;
