@@ -44,29 +44,37 @@ button, select, input { font: inherit; color: inherit; }
 .day.today h2::after { content: "tänään"; font-size: .72rem; background: var(--navy); color: #fff; border-radius: 4px; padding: 0 .35rem; }
 .dots { display: flex; flex-wrap: wrap; gap: .25rem; font-weight: normal; }
 .dot { background: var(--c); color: var(--on); border-radius: 4px; padding: 0 .35rem; font-size: .75rem; }
-.ev { display: grid; grid-template-columns: 6px 9.2rem 9.5rem 1fr; align-items: baseline; border-top: 1px solid var(--line); }
+/* Rivi: Ryhmä | Aika | Tapahtuma | Paikka. Koko rivin tausta on ryhmän väri. */
+.ev, .cols { display: grid; grid-template-columns: 9.5rem 9.6rem 1fr 13rem; align-items: baseline; }
+.ev { background: var(--c); color: var(--on); border-top: 2px solid var(--card); }
 .ev:first-of-type { border-top: 0; }
-.ev > * { padding: .2rem .5rem; }
-.bar { background: var(--c); align-self: stretch; padding: 0; }
+.ev > * { padding: .25rem .5rem; }
+.cols { font-size: .75rem; color: var(--muted); margin: .4rem 0 -.2rem; }
+.cols > * { padding: 0 .5rem; }
+.grp { font-weight: 700; }
 .time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .time b { font-weight: 700; }
-.time small { color: var(--muted); font-size: .78rem; margin-left: .15rem; }
+.time small { opacity: .85; font-size: .78rem; margin-left: .15rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.legend { font-size: .8rem; color: var(--muted); }
-.grp { font-weight: 600; }
-.what .t { font-size: .75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; color: var(--muted); white-space: nowrap; }
-.what .p { color: var(--muted); }
+.what .t { font-size: .72rem; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; opacity: .9; white-space: nowrap; }
+.place { opacity: .92; }
+.ev.x { opacity: .6; }
 .ev.x .what .n, .ev.x .time { text-decoration: line-through; }
-details { display: inline; font-size: .82rem; color: var(--muted); }
-details summary { display: inline; cursor: pointer; color: var(--focus); margin-left: .3rem; list-style: none; padding: .1rem .2rem; }
+details { display: inline; font-size: .82rem; }
+details summary { display: inline; cursor: pointer; text-decoration: underline; margin-left: .3rem; list-style: none; padding: .1rem .2rem; }
 details summary::-webkit-details-marker { display: none; }
-details[open] summary { font-weight: 600; }
+details[open] summary { font-weight: 700; }
 details p { margin: .15rem 0 .2rem; white-space: pre-line; }
-details a { color: var(--focus); }
-@media (max-width: 640px) {
-  .ev { grid-template-columns: 6px auto 1fr; }
-  .ev .time { padding-right: 0; }
-  .ev .what { grid-column: 2 / 4; padding-top: 0; }
+details a { color: inherit; font-weight: 600; }
+.ev :focus-visible { outline-color: currentColor; }
+@media (max-width: 720px) {
+  .cols { display: none; }
+  .ev { grid-template-columns: auto 1fr; grid-template-areas: "grp time" "what what" "place place"; }
+  .ev .grp { grid-area: grp; padding-bottom: 0; }
+  .ev .time { grid-area: time; padding-bottom: 0; }
+  .ev .what { grid-area: what; padding-top: 0; padding-bottom: 0; }
+  .ev .place { grid-area: place; padding-top: 0; font-size: .88rem; }
+  .ev .place:empty { display: none; }
 }
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
 footer { font-size: .8rem; color: var(--muted); text-align: center; padding: 1.5rem 1rem; }
@@ -96,6 +104,7 @@ footer { font-size: .8rem; color: var(--muted); text-align: center; padding: 1.5
     </div>
   </section>
   <p class="note"><span id="count" aria-live="polite"></span> Kellonaika lihavoituna = ensimmäinen peli alkaa, pienellä = paikalla.</p>
+  <div class="cols" aria-hidden="true"><span>Ryhmä</span><span>Aika</span><span>Tapahtuma</span><span>Paikka</span></div>
   <div id="list"></div>
 </main>
 <footer>
@@ -198,11 +207,11 @@ function render() {
         const info = [e.a && e.a !== e.p ? `Osoite: ${esc(e.a)}` : "", e.i ? esc(e.i) : "",
           e.u ? `<a href="${esc(e.u)}" rel="noopener">Lisätiedot</a>` : ""].filter(Boolean);
         return `<div class="ev${e.x ? " x" : ""}" style="${colorVars(e.g)}">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="time">${timeCell(e)}</span>
           <span class="grp">${esc(e.g)}</span>
-          <span class="what"><span class="t">${esc(e.t)}</span>${e.x ? "<strong>PERUTTU</strong> " : ""}<span class="n">${esc(e.n)}</span>${e.p ? ` <span class="p">· ${esc(e.p)}</span>` : ""}
+          <span class="time">${timeCell(e)}</span>
+          <span class="what"><span class="t">${esc(e.t)}</span>${e.x ? "<strong>PERUTTU</strong> " : ""}<span class="n">${esc(e.n)}</span>
           ${info.length ? `<details><summary>lisätiedot</summary><p>${info.join("<br>")}</p></details>` : ""}</span>
+          <span class="place">${esc(e.p)}</span>
         </div>`;
       }).join("")}
     </section>`;
