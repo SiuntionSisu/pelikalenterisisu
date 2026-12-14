@@ -20,7 +20,7 @@ body { margin: 0; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, 
 header { background: var(--navy); color: #fff; padding: .7rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
 header h1 { font-size: 1.15rem; margin: 0; }
 header p { margin: 0; font-size: .85rem; opacity: .9; }
-main { max-width: 1100px; margin: 0 auto; padding: .6rem; }
+main { max-width: 1400px; margin: 0 auto; padding: .6rem; }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -47,7 +47,7 @@ button, select, input { font: inherit; color: inherit; }
 .date.today { text-decoration: underline; text-decoration-thickness: 2px; }
 /* Rivi: Ryhmä | Päivä | Aika | Tyyppi | Tapahtuma | Paikka. */
 /* Ryhmän väri läpikuultavana taustana ja täytenä vasemmassa reunassa. */
-.ev, .cols { display: grid; grid-template-columns: 9rem 7.8rem 9.2rem 8rem 1fr 11rem; align-items: baseline; }
+.ev, .cols { display: grid; grid-template-columns: 9rem 8.9rem 10.4rem 7.6rem 1fr 11rem; align-items: baseline; }
 .ev { background: color-mix(in srgb, var(--c) 40%, var(--card)); border-left: 6px solid var(--c); border-top: 1px solid var(--card); }
 .cols { padding-left: 7px; }
 .ev > * { padding: .25rem .5rem; }
@@ -63,12 +63,16 @@ button, select, input { font: inherit; color: inherit; }
 .place { opacity: .92; }
 .ev.x { opacity: .6; }
 .ev.x .what .n, .ev.x .time { text-decoration: line-through; }
-details { display: inline; font-size: .82rem; }
-details summary { display: inline; cursor: pointer; text-decoration: underline; margin-left: .3rem; list-style: none; padding: .1rem .2rem; }
-details summary::-webkit-details-marker { display: none; }
-details[open] summary { font-weight: 700; }
-details p { margin: .15rem 0 .2rem; white-space: pre-line; }
-details a { color: inherit; font-weight: 600; }
+/* Tiivis: jokainen solu yhdellä rivillä, ylipitkä teksti katkaistaan "…"-merkkiin.
+   Koko nimi näkyy vihjeenä ja lisätiedoissa. */
+.ev > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ev > .date, .ev > .time { overflow: visible; }
+.what { display: flex; gap: .4rem; align-items: baseline; }
+.what .n { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.more { flex: none; background: none; border: 0; padding: 0 .2rem; font: inherit; font-size: .8rem; color: inherit; text-decoration: underline; cursor: pointer; }
+.more[aria-expanded=true] { font-weight: 700; }
+.info { grid-column: 1 / -1; font-size: .85rem; padding: 0 .5rem .4rem 9.5rem; white-space: pre-line; }
+.info a { color: inherit; font-weight: 600; }
 @media (max-width: 720px) {
   .cols { display: none; }
   .ev { grid-template-columns: auto 1fr; grid-template-areas: "grp date" "time time" "what what" "type place"; }
@@ -79,6 +83,7 @@ details a { color: inherit; font-weight: 600; }
   .ev .grp { grid-area: grp; padding-bottom: 0; }
   .ev .time { grid-area: time; padding-bottom: 0; }
   .ev .what { grid-area: what; padding-top: 0; padding-bottom: 0; }
+  .info { padding-left: .5rem; }
   .ev .place { grid-area: place; padding-top: 0; font-size: .88rem; }
   .ev .place:empty { display: none; }
 }
@@ -206,7 +211,7 @@ function render() {
     return;
   }
   let prev = "";
-  $("list").innerHTML = list.map(e => {
+  $("list").innerHTML = list.map((e, i) => {
     const wd = weekday(e.d), newDay = e.d !== prev;
     prev = e.d;
     const info = [e.a && e.a !== e.p ? `Osoite: ${esc(e.a)}` : "", e.i ? esc(e.i) : "",
@@ -216,15 +221,22 @@ function render() {
       <span class="date${e.d === DATA.today ? " today" : ""}"${e.d === DATA.today ? ' title="tänään"' : ""}><span class="sr">${DAYS_LONG[wd]} </span><span aria-hidden="true">${DAYS[wd]}</span> ${fiDate(e.d)}</span>
       <span class="time">${timeCell(e)}</span>
       <span class="type">${esc(e.t)}</span>
-      <span class="what">${e.x ? "<strong>PERUTTU</strong> " : ""}<span class="n">${esc(e.n)}</span>
-      ${info.length ? `<details><summary>lisätiedot</summary><p>${info.join("<br>")}</p></details>` : ""}</span>
-      <span class="place">${esc(e.p)}</span>
+      <span class="what"><span class="n" title="${esc(e.n)}">${e.x ? "<strong>PERUTTU</strong> " : ""}${esc(e.n)}</span>${info.length
+        ? `<button type="button" class="more" aria-expanded="false" aria-controls="i${i}">lisätiedot</button>` : ""}</span>
+      <span class="place" title="${esc(e.a || e.p)}">${esc(e.p)}</span>
+      ${info.length ? `<div class="info" id="i${i}" hidden><strong>${esc(e.n)}</strong><br>${info.join("<br>")}</div>` : ""}
     </div>`;
   }).join("");
 }
 function update() { writeHash(); syncControls(); render(); }
 
 buildControls(); readHash(); syncControls(); render();
+$("list").addEventListener("click", ev => {
+  const b = ev.target.closest(".more"); if (!b) return;
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", open);
+  $(b.getAttribute("aria-controls")).hidden = !open;
+});
 window.addEventListener("hashchange", () => { readHash(); syncControls(); render(); });
 </script>
 </body>
