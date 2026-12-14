@@ -20,8 +20,6 @@ body { margin: 0; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, 
 header { background: var(--navy); color: #fff; padding: .7rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
 header h1 { font-size: 1.15rem; margin: 0; }
 header p { margin: 0; font-size: .85rem; opacity: .9; }
-.refresh { margin-left: auto; color: #fff; border: 1px solid rgba(255,255,255,.7); border-radius: 6px; padding: .2rem .6rem; font-size: .85rem; text-decoration: none; }
-.refresh:hover { background: rgba(255,255,255,.15); }
 main { max-width: 1400px; margin: 0 auto; padding: .6rem; }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -97,8 +95,6 @@ footer { font-size: .8rem; color: var(--muted); text-align: center; padding: 1.5
 <header>
   <h1>Sisun pelikalenteri</h1>
   <p>Kaikkien ryhmien pelit myClubista · päivitetty {{UPDATED}}</p>
-  <a class="refresh" href="https://github.com/SiuntionSisu/pelikalenterisisu/actions/workflows/pages.yml" rel="noopener"
-     title="Avaa GitHubin, jossa painetaan Run workflow. Vaatii GitHub-tunnuksen ja oikeudet repoon.">Päivitä nyt</a>
 </header>
 <main>
   <section class="filters" aria-label="Suodattimet">
