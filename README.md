@@ -13,7 +13,9 @@ Kaikkien Sisun ryhmien pelit yhdellä tiiviillä sivulla. Korvaa valmentajien
   lisätä kirjanmerkiksi tai jakaa linkkinä.
 - Kellonajoista näkyy ensimmäisen pelin alku (lihavoituna) ja paikallaoloaika.
 - Futsal-pelit näkyvät ryhmällä 2016 valkoinen.
-- Sivu päivittyy automaattisesti kolmesti päivässä (klo 6, 12 ja 18).
+- Sivu päivittyy automaattisesti kerran tunnissa klo 6–22 (kesäaikana klo 7–23).
+- "Päivitä nyt" -painike avaa GitHubin, jossa päivityksen voi käynnistää heti
+  (Run workflow). Se vaatii GitHub-tunnuksen ja oikeudet repoon.
   Tapahtumat muokataan aina myClubissa, ei tällä sivulla.
 
 ## Miten se toimii

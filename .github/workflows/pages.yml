@@ -2,8 +2,8 @@ name: Päivitä pelikalenteri
 
 on:
   schedule:
-    # Klo 6, 12 ja 18 Suomen talviaikaa (kesällä tuntia myöhemmin).
-    - cron: "0 4,10,16 * * *"
+    # Kerran tunnissa klo 6–22 Suomen talviaikaa (kesällä tuntia myöhemmin).
+    - cron: "0 4-20 * * *"
   push:
     branches: [main]
   workflow_dispatch:
