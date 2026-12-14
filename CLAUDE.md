@@ -1,6 +1,6 @@
 # pelikalenterisisu
 
-Pelikalenteri Siuntion Sisun valmentajille: kaikkien ryhmien pelit myClubin `.ics`-syötteestä yhdellä sivulla (GitHub Pages, päivitys 3×/pv). Katso README.md.
+Pelikalenteri Siuntion Sisun valmentajille: kaikkien ryhmien pelit myClubin `.ics`-syötteestä yhdellä sivulla (GitHub Pages, päivitys kerran tunnissa klo 6–22). Katso README.md.
 
 ## Säännöt
 - Suomenkielinen käyttöliittymä. Päivämäärät 4.12.2026, aika Europe/Helsinki.
