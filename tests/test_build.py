@@ -52,6 +52,23 @@ class BuildTest(unittest.TestCase):
                          ("14:15", "15:00"))
         self.assertEqual(build.arrival_and_game("2x25 min 20.12.2026", "10:00"), ("10:00", ""))
 
+    def test_game_time_formats_seen_in_myclub(self):
+        cases = [
+            ("Paikalla 9:15, eka peli alkaa klo 10:00, peliaika 25 min", "09:15", ("09:15", "10:00")),
+            ("Peli alkaa 12.00\n2x30min", "11:20", ("11:20", "12:00")),
+            ("paikalla 11:30, peli alkaa 12:15, pelataan 3x30 min.", "11:30", ("11:30", "12:15")),
+            ("Paikalla klo 14:15, peli alkaa klo 15. Pelataan n. 2x30 min.", "14:15", ("14:15", "15:00")),
+            ("Paikalla klo 8:00, eka peli klo 9:00, 1x25 min", "08:00", ("08:00", "09:00")),
+            ("paikalla:15:00  P2016 harraste A 8v8, 3 peliä, 1x25min\nPelit:\n15:30 kenttä 1 A - B", "15:00",
+             ("15:00", "15:30")),
+            ("Paikalla klo 8.30\nSisu - FC Esimerkki klo 09.00", "08:30", ("08:30", "09:00")),
+            ("Saapuminen klo 10.30 jonka jälkeen lämmittely ja peli.", "10:30", ("10:30", "")),
+            ("Peli ulkona! Peli alkaa tai paikalla klo 10.30", "10:30", ("10:30", "")),
+            ("2x25min\n11vs11", "11:15", ("11:15", "")),
+        ]
+        for desc, start, expected in cases:
+            self.assertEqual(build.arrival_and_game(desc, start), expected, desc)
+
     def test_futsal_belongs_to_2016_valkoinen(self):
         self.assertEqual(build.detect_group("2016-2017 EP kutsutut", "P11 Futsal piirisarja", "", GROUPS), "2016 valkoinen")
         self.assertEqual(build.detect_group("2016-2017", "Futsal P11 piirisarja", "", GROUPS), "2016 valkoinen")

@@ -118,12 +118,21 @@ def safe_url(value):
 
 # Kellonaika "9:45", "09:45", "klo 9.45" tai "klo 15" (pisteellinen vain klo-sanan jälkeen,
 # jottei päivämäärä 20.12. tulkitu kellonajaksi).
-TIME = re.compile(r"(?<![\d:./])(?:([01]?\d|2[0-3]):([0-5]\d)|klo\s*([01]?\d|2[0-3])(?:\.([0-5]\d))?)(?![\d])", re.I)
+# Kellonaika: "9:45", "09:45", "9.45", "klo 9.45" tai "klo 15". Pisteellinen aika
+# ei saa jatkua pisteellä tai numerolla, jottei päivämäärä 20.12.2026 tulkitu
+# kellonajaksi.
+TIME = re.compile(
+    r"(?<![\d:./])(?:"
+    r"([01]?\d|2[0-3])[:.]([0-5]\d)(?![\d]|\.\d)"
+    r"|klo\s*([01]?\d|2[0-3])(?!\d)(?![:.]\d)"
+    r")", re.I)
+ARRIVAL = re.compile(r"paikalla|kokoontuminen|saapuminen|saavutaan", re.I)
+LAST_GAME = re.compile(r"vika peli|viimeinen peli", re.I)
 
 
 def times_in(line):
     line = URL.sub("", line)
-    return [f"{int(m.group(1) or m.group(3)):02d}:{m.group(2) or m.group(4) or '00'}" for m in TIME.finditer(line)]
+    return [f"{int(m.group(1) or m.group(3)):02d}:{m.group(2) or '00'}" for m in TIME.finditer(line)]
 
 
 def arrival_and_game(desc, start):
@@ -131,16 +140,22 @@ def arrival_and_game(desc, start):
 
     myClubissa tapahtuman alkuaika on yleensä paikallaoloaika. Paikallaoloaika
     otetaan "Paikalla"-riviltä, muuten tapahtuman alusta. Pelin alku on
-    kuvauksen ensimmäinen muu kellonaika, jos se on paikallaoloajan jälkeen.
+    kuvauksen seuraava kellonaika paikallaoloajan jälkeen, myös samalta riviltä
+    ("Paikalla 9:15, eka peli alkaa klo 10:00").
     """
     arrival, game = start, ""
     lines = (desc or "").split("\n")
-    for line in lines:
-        if re.search(r"paikalla|kokoontuminen", line, re.I) and times_in(line):
-            arrival = times_in(line)[0]
+    arrival_line = None
+    for i, line in enumerate(lines):
+        found = times_in(line)
+        if ARRIVAL.search(line) and found:
+            arrival, arrival_line = found[0], i
+            later = [t for t in found[1:] if t > arrival]
+            if later:
+                return arrival, later[0]
             break
-    for line in lines:
-        if re.search(r"paikalla|kokoontuminen|vika peli|viimeinen peli", line, re.I):
+    for i, line in enumerate(lines):
+        if i == arrival_line or LAST_GAME.search(line):
             continue
         found = times_in(line)
         if found:
